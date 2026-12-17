@@ -12,7 +12,7 @@ const STATUS_LABELS = {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function formatDue(iso) {
-  const [, month, day] = iso.split("-").map(Number);
+  const [month, day] = iso.split("-").map(Number);
   return `${MONTHS[month - 1]} ${day}`;
 }
 
@@ -36,6 +36,18 @@ function renderRow(item, today) {
       <td class="due ${overdue ? "is-overdue" : ""}">${formatDue(item.due)}</td>
     </tr>`;
 }
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("theme").textContent = theme === "dark" ? "Light" : "Dark";
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (e) { }
+}
+document.getElementById("theme").addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  setTheme(isDark ? "light" : "dark");
+});
 
 async function main() {
   const res = await fetch("data/work-items.json");
